@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MedicalBusiness","name":"Paweł Doroszko — Fizjoterapia i Osteopatia","medicalSpecialty":"Physiotherapy","telephone":"+48724885918","email":"rehabilitacja.doroszko@gmail.com","url":"https://fizjoterapia-doroszko.pl/","image":"https://fizjoterapia-doroszko.pl/assets/img/og.jpg","sameAs":["https://www.facebook.com/profile.php?id=61566994811553"],"address":{"@type":"PostalAddress","streetAddress":"ul. Piłsudskiego 1a, gabinet 12","postalCode":"66-400","addressLocality":"Gorzów Wielkopolski","addressCountry":"PL"},"openingHours":"Mo-Fr 09:00-21:00"}
+{"@context":"https://schema.org","@type":"MedicalBusiness","name":"Paweł Doroszko — Fizjoterapia i Osteopatia","medicalSpecialty":"Physiotherapy","telephone":"+48724885918","email":"rehabilitacja.doroszko@gmail.com","url":"https://fizjoterapia-doroszko.pl/","image":"https://panpablo69.github.io/doroszko-podglad/assets/img/og.jpg","sameAs":["https://www.facebook.com/profile.php?id=61566994811553"],"address":{"@type":"PostalAddress","streetAddress":"ul. Piłsudskiego 1a, gabinet 12","postalCode":"66-400","addressLocality":"Gorzów Wielkopolski","addressCountry":"PL"},"openingHours":"Mo-Fr 09:00-21:00"}
 </script>
 </head>
 <body>
@@ -114,14 +114,12 @@
 
     <div class="hero__media" data-parallax="-0.05">
       <div class="arch">
-        <video class="on" id="v1" muted playsinline autoplay loop preload="auto" poster="assets/video/las-1.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/las-1.mp4" type="video/mp4"></video>
-        <video id="v2" muted playsinline preload="none" poster="assets/video/las-2.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/las-2.mp4" type="video/mp4"></video>
+        <picture><source srcset="assets/img/pawel-praca.webp" type="image/webp"><img src="assets/img/pawel-praca.jpg" alt="Paweł Doroszko skupiony podczas pracy, w tle okno z widokiem na drzewa" width="800" height="1304" fetchpriority="high"></picture>
       </div>
       <div class="badge" aria-hidden="true">
         <svg class="badge__txt" viewBox="0 0 136 136"><defs><path id="kolo" d="M68 68m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs><text><textPath href="#kolo" textLength="318">poprawiam zdrowie · skutecznie walczę z bólem ·</textPath></text></svg>
         <svg class="badge__znak"><use href="#znak"/></svg>
       </div>
-      <span class="hero__cap" aria-hidden="true">Paweł · las o złotej godzinie</span>
     </div>
   </div>
 </section>
@@ -197,8 +195,13 @@
 <section class="sec sand" id="o-mnie">
   <div class="wrap about__grid">
     <figure class="about__fig" data-reveal>
-      <div class="dshape"><picture><source srcset="assets/img/pawel-okno.webp" type="image/webp"><img src="assets/img/pawel-okno.jpg" alt="Paweł Doroszko podczas pracy, w tle okno z widokiem na drzewa" width="1080" height="1440" loading="lazy" data-parallax-img></picture></div>
-      <div class="about__mini"><img src="assets/img/pawel-ogrod.jpg" alt="Paweł Doroszko, portret w ogrodzie" width="368" height="640" loading="lazy"></div>
+      <div class="dshape player" id="film">
+        <video playsinline preload="none" poster="assets/video/las-1.jpg" aria-label="Krótki film: Paweł Doroszko mówi do kamery podczas spaceru w lesie"><source src="assets/video/las-glos.mp4" type="video/mp4"></video>
+        <button class="player__btn" type="button" aria-label="Odtwórz film z dźwiękiem">
+          <span class="player__ico" aria-hidden="true"><svg class="pl" viewBox="0 0 24 24"><path d="M8.500 5.500v13l10.500-6.500z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M7 5.500h3.500v13H7zM13.500 5.500H17v13h-3.500z"/></svg></span>
+          <span class="player__txt"><strong>Włącz film</strong><small>11 sekund · z dźwiękiem</small></span>
+        </button>
+      </div>
     </figure>
     <div class="about__txt" data-reveal style="--d:.12s">
       <p class="eyebrow">O mnie</p>

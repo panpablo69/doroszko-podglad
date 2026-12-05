@@ -49,27 +49,24 @@
   const marq = $('#marq');
   if (marq) marq.appendChild(marq.firstElementChild.cloneNode(true));
 
-  /* ---------- hero: dwa ujęcia z lasu przenikają się ---------- */
-  const v1 = $('#v1'), v2 = $('#v2');
-  if (v1 && v2 && !reduce) {
-    v1.loop = false; v2.loop = false;
-    const swap = (from, to) => () => {
-      to.currentTime = 0;
-      const p = to.play();
-      if (p && p.catch) p.catch(() => { from.currentTime = 0; from.play().catch(() => {}); });
-      to.classList.add('on'); from.classList.remove('on');
+  /* ---------- film z dźwiękiem: gra dopiero po kliknięciu ---------- */
+  const player = $('#film');
+  if (player) {
+    const vid = $('video', player), pbtn = $('.player__btn', player);
+    const setState = on => {
+      player.classList.toggle('is-playing', on);
+      pbtn.setAttribute('aria-label', on ? 'Zatrzymaj film' : 'Odtwórz film z dźwiękiem');
     };
-    v1.addEventListener('ended', swap(v1, v2));
-    v2.addEventListener('ended', swap(v2, v1));
-    v2.preload = 'auto';
-    const heroIO = new IntersectionObserver(es => {
-      const cur = v1.classList.contains('on') ? v1 : v2;
-      es[0].isIntersecting ? cur.play().catch(() => {}) : cur.pause();
-    });
-    heroIO.observe(v1.parentElement);
-  } else if (v1 && reduce) { v1.removeAttribute('autoplay'); v1.pause(); }
+    const toggle = () => { vid.paused ? vid.play().catch(() => {}) : vid.pause(); };
+    pbtn.addEventListener('click', toggle);
+    vid.addEventListener('click', toggle);
+    vid.addEventListener('play', () => setState(true));
+    vid.addEventListener('pause', () => setState(false));
+    vid.addEventListener('ended', () => { vid.load(); setState(false); });   // wraca do kadru startowego
+    new IntersectionObserver(es => { if (!es[0].isIntersecting && !vid.paused) vid.pause(); }, { threshold: 0.2 }).observe(player);
+  }
 
-  /* pozostałe wideo: gra tylko, gdy jest widoczne */
+  /* nieme wideo w kontakcie: gra tylko, gdy jest widoczne */
   if (!reduce) {
     const vidIO = new IntersectionObserver(es => {
       es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); });
@@ -89,7 +86,7 @@
   }
 
   /* ---------- przewijanie: paralaksa, kręgosłup kroków, pasek telefonu ---------- */
-  const par = $$('[data-parallax]'), parImg = $$('[data-parallax-img]');
+  const par = $$('[data-parallax]');
   const steps = $('#steps'), line = steps && $('.steps__line', steps), stepEls = steps ? $$('.step', steps) : [];
   const callbar = $('#callbar'), hero = $('.hero'), contact = $('#kontakt');
   let ticking = false;
@@ -103,13 +100,6 @@
       par.forEach(el => {
         const r = el.getBoundingClientRect();
         if (r.bottom > -100 && r.top < vh + 100) el.style.translate = '0 ' + (y * parseFloat(el.dataset.parallax)).toFixed(1) + 'px';
-      });
-      parImg.forEach(img => {
-        const r = img.closest('.dshape').getBoundingClientRect();
-        if (r.bottom > 0 && r.top < vh) {
-          const p = (r.top + r.height / 2 - vh / 2) / vh;      // -0.5 … 0.5
-          img.style.transform = 'translateY(' + (-6 + p * -7).toFixed(2) + '%)';
-        }
       });
     }
 
